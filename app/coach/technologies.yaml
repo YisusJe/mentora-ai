@@ -1,0 +1,145 @@
+# Technologies that a programming course can cover. Editable; read on every use.
+#
+# id:        internal name (lowercase, digits, and _; starts with a letter). Do not change: courses store it.
+# name:      display name for the user.
+# docs:      domains (name only, lowercase, no https:// or path) from which the app may read documentation.
+#            Never a site where anyone can publish (github.com, github.io, npmjs.com, medium.com, stackoverflow.com...):
+#            the app rejects it, as well as its subdomains.
+# image:     Docker image in which the classes run.
+# packages:  the only packages Claude is allowed to install. `major` pins the major version; `docs` adds the
+#            documentation domain for that package.
+# apt:       Debian packages installed in the image (clean package names only).
+# ports:     ports (1024 to 65535) the class exposes on the PC. The first is the one the app starts on
+#            (the Preparer receives it); if it is busy on the PC, change it before preparing the class.
+# env:       environment variables for the class container (single-line text values; numbers quoted).
+# test_runner: runner used for the class tests (currently only vitest).
+# services:  companion services for the class (id, image, or recipe from app/classes/service_recipes.py,
+#            `port` they listen on, and optional `env`).
+# builds_on: ids of other technologies in this file that it builds on (empty if none).
+# commands:  `install` installs from the lockfile, `test` runs the class tests, and `dev` (optional) starts the
+#            class app in the container; without `dev`, the class does not offer opening the app.
+# vocabulary: English keywords for Whisper to recognize (up to 30).
+nestjs:
+  name: NestJS
+  docs: [docs.nestjs.com]
+  image: node:24-bookworm-slim
+  builds_on: []
+  apt: [procps]                 # without ps, `nest start --watch` cannot stop the previous process (EADDRINUSE)
+  ports: [3100]                 # on this PC port 3000 is used by another program
+  env:                          # the mounted Windows folder does not notify of changes: polling is required
+    TSC_WATCHFILE: DynamicPriorityPolling
+    TSC_WATCHDIRECTORY: RecursiveDirectoryUsingDynamicPriorityPolling
+    CHOKIDAR_USEPOLLING: "true"
+  test_runner: vitest
+  packages:
+    - {name: "@nestjs/common"}
+    - {name: "@nestjs/core"}
+    - {name: "@nestjs/platform-express"}
+    - {name: "@nestjs/testing"}
+    - {name: "@nestjs/config"}
+    - {name: "@nestjs/cli"}
+    - {name: "@nestjs/schematics"}
+    - {name: "@nestjs/bullmq"}
+    - {name: "@nestjs/typeorm"}
+    - {name: bullmq, docs: docs.bullmq.io}
+    - {name: ioredis}
+    - {name: pg}
+    - {name: typeorm, docs: typeorm.io}
+    - {name: reflect-metadata}
+    - {name: rxjs}
+    - {name: class-validator}
+    - {name: class-transformer}
+    - {name: typescript, major: "6"}
+    - {name: ts-node}
+    - {name: supertest}
+    - {name: "@types/node"}
+    - {name: "@types/express"}
+    - {name: "@types/supertest"}
+    - {name: vitest}
+    - {name: "@vitest/coverage-v8"}
+    - {name: vite-tsconfig-paths}
+    - {name: tslib}
+    - {name: source-map-support}
+  services:
+    - {id: postgres, image: "postgres:16-alpine", port: 5432, env: {POSTGRES_PASSWORD: coach}}
+    - {id: redis, image: "redis:8-alpine", port: 6379}
+  commands:
+    install: npm ci --ignore-scripts --strict-peer-deps --no-audit --no-fund
+    test: npx vitest run
+    dev: npm run start:dev
+  vocabulary:
+    - NestJS
+    - decorator
+    - guard
+    - middleware
+    - interceptor
+    - pipe
+    - provider
+    - module
+    - controller
+    - dependency injection
+    - TypeORM
+    - BullMQ
+    - Redis
+    - PostgreSQL
+    - DTO
+    - endpoint
+    - Vitest
+aws:
+  name: AWS
+  docs: [docs.aws.amazon.com]
+  image: node:24-bookworm-slim
+  builds_on: []
+  apt: []
+  ports: []
+  env: {}
+  test_runner: vitest
+  packages:
+    - {name: "@aws-sdk/client-s3"}
+    - {name: "@aws-sdk/s3-request-presigner"}
+    - {name: "@aws-sdk/client-sqs"}
+    - {name: "@aws-sdk/client-sns"}
+    - {name: "@aws-sdk/client-dynamodb"}
+    - {name: "@aws-sdk/lib-dynamodb"}
+    - {name: "@aws-sdk/client-lambda"}
+    - {name: "@aws-sdk/client-eventbridge"}
+    - {name: "@aws-sdk/client-secrets-manager"}
+    - {name: "@aws-sdk/client-kms"}
+    - {name: "@aws-sdk/client-sfn"}
+    - {name: "@aws-sdk/client-sts"}
+    - {name: typescript, major: "6"}
+    - {name: tsx}
+    - {name: "@types/node"}
+    - {name: vitest}
+    - {name: "@vitest/coverage-v8"}
+    - {name: vite-tsconfig-paths}
+  services:
+    - {id: aws, recipe: aws-emulator, port: 9297}
+  commands:
+    install: npm ci --ignore-scripts --strict-peer-deps --no-audit --no-fund
+    test: npx vitest run
+  vocabulary:
+    - AWS
+    - S3
+    - SQS
+    - SNS
+    - DynamoDB
+    - Lambda
+    - EventBridge
+    - Step Functions
+    - Secrets Manager
+    - KMS
+    - SDK
+    - bucket
+    - presigned URL
+    - multipart upload
+    - dead-letter queue
+    - FIFO
+    - visibility timeout
+    - partition key
+    - sort key
+    - idempotency
+    - event bus
+    - backoff
+    - retry
+    - Vitest

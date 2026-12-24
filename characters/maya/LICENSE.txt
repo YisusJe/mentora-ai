@@ -1,0 +1,18 @@
+Maya Brooks Avatar Model License
+===============================
+
+File: avatar.vrm (original model name: "Sendagaya Shino" / Sendagaya_Shino.vrm)
+Author / Publisher: Pixiv Inc. (VRoid Studio beta sample model)
+Source URL: https://github.com/madjin/vrm-samples/blob/master/vroid/beta/Sendagaya_Shino.vrm
+Terms Reference: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use-
+
+License: CC0 1.0 Universal (Public Domain Dedication)
+Embedded VRM 0.x metadata:
+  - title: Sendagaya Shino
+  - licenseName: CC0
+  - allowedUserName: Everyone
+  - commercialUssageName: Allow
+
+To the extent possible under law, the creator has waived all copyright and
+related or neighboring rights to this model under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/

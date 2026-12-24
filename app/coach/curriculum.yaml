@@ -1,0 +1,77 @@
+# Editable syllabus of Interview Coach lessons: read on every new session (no restart needed).
+# Each lesson: id (unique and in English; if changed, the lesson starts with no stats), title and objective
+# (plain string or {en, es}, for the UI), technique (in English: what the technique consists of), and practice
+# (in English: which practice questions trigger it).
+lessons:
+  - id: star
+    title:
+      en: "Answer with STAR"
+      es: "Responder con STAR"
+    objective:
+      en: "Tell a story with Situation, Task, Action, and Result without getting lost in background context."
+      es: "Contar una experiencia con situación, tarea, acción y resultado, sin perderte en el contexto."
+    technique: "Answer behavioral questions with STAR: Situation (brief context), Task (your responsibility), Action (what YOU did, the biggest part), Result (the outcome, ideally with a number) — about 60-90 seconds."
+    practice: "behavioral questions that start with 'Tell me about a time...'"
+  - id: tell_me_about_yourself
+    title:
+      en: "Tell me about yourself: present → past → future"
+      es: "Tell me about yourself: presente → pasado → futuro"
+    objective:
+      en: "Introduce yourself in 60-90 seconds with a clear arc: what you do, how you got here, and what you are looking for."
+      es: "Presentarte en 60-90 segundos con una historia clara: qué haces, cómo llegaste aquí y qué buscas."
+    technique: "Present → past → future: what you do now, how you got here (one or two highlights with results), and what you want next and why this role — 60-90 seconds."
+    practice: "opening questions like 'Tell me about yourself' or 'Walk me through your background'"
+  - id: buying_time
+    title:
+      en: "Buy time naturally"
+      es: "Ganar tiempo con naturalidad"
+    objective:
+      en: "Give yourself a few seconds to think without awkward silences or fillers like 'uh' and 'um'."
+      es: "Darte unos segundos para pensar sin silencios largos ni muletillas como «uh» y «um»."
+    technique: "Use natural thinking phrases ('That's a great question — let me think about it for a second', 'Let me see...', 'Off the top of my head...') instead of long silences or fillers like 'uh' and 'um'."
+    practice: "questions that need a moment of thought (a preference, a hypothetical, a tricky situation)"
+  - id: clarifying
+    title:
+      en: "Ask clarifying questions"
+      es: "Pedir aclaraciones"
+    objective:
+      en: "Ask the interviewer to clarify a vague question before answering, using a short, natural phrase."
+      es: "Pedir que te aclaren una pregunta vaga antes de responder, con una frase corta y natural."
+    technique: "When a question is vague or broad, ask one short clarifying question before answering ('Just to make sure I understand — do you mean X or Y?', 'Are you asking about ... or ...?')."
+    practice: "deliberately vague or ambiguous questions"
+  - id: dont_know
+    title:
+      en: "What to say when you don't know"
+      es: "Qué decir cuando no sabes algo"
+    objective:
+      en: "Answer honestly when you don't know something, without freezing up and while showing how you would learn it."
+      es: "Responder con honestidad cuando no sabes algo, sin bloquearte y mostrando cómo lo aprenderías."
+    technique: "When you don't know: say so honestly, connect it to something related you do know, and explain how you would find out or learn it."
+    practice: "questions about a technology, concept or situation the candidate has probably not worked with"
+  - id: thinking_aloud
+    title:
+      en: "Think aloud"
+      es: "Pensar en voz alta"
+    objective:
+      en: "Walk through your reasoning on a technical question aloud, step by step, including trade-offs."
+      es: "Explicar en voz alta cómo razonas una pregunta técnica, paso a paso y con sus trade-offs."
+    technique: "On technical questions, think aloud: restate the problem, outline your approach step by step, mention trade-offs, then give your conclusion."
+    practice: "conceptual technical questions for the role, answered aloud without code"
+  - id: questions_for_them
+    title:
+      en: "Questions for the interviewer"
+      es: "Preguntas para el entrevistador"
+    objective:
+      en: "Ask the interviewer two or three genuinely thoughtful questions about the team, challenges, and role."
+      es: "Hacer al entrevistador dos o tres preguntas con interés real sobre el equipo, los retos y el puesto."
+    technique: "Prepare two or three thoughtful questions about the team, the challenges and what success looks like in the role, and ask them naturally — avoid salary or vacation questions at this stage."
+    practice: "the interviewer says 'Do you have any questions for us?', answers each candidate question briefly, and invites another with 'Anything else you'd like to know about the team or the role?'"
+  - id: strong_close
+    title:
+      en: "Close strongly"
+      es: "Cerrar con fuerza"
+    objective:
+      en: "End the interview by summarizing why you fit the role, showing enthusiasm, and asking about next steps."
+      es: "Terminar la entrevista resumiendo por qué encajas, con entusiasmo y preguntando por los siguientes pasos."
+    technique: "Close strongly: summarize your fit in one or two sentences, show enthusiasm for the role, and ask about next steps."
+    practice: "end-of-interview moments like 'Is there anything else you'd like to add?' or 'Why should we hire you?'"

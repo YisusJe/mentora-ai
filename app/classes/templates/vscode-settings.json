@@ -1,0 +1,19 @@
+{
+  // Escrito por la app. Vive en la raíz de la clase, un nivel por encima del proyecto y fuera de todo contenedor:
+  // ni el contenedor ni Claude ni la terminal del alumno la ven ni pueden cambiarla.
+  // La carpeta se abre como fiable, en un perfil de VS Code sin extensiones de terceros, para tener el
+  // autocompletado de TypeScript. Estos ajustes apagan lo que podría ejecutar en Windows algo de la carpeta.
+  "git.enabled": false,
+  "git.autoRepositoryDetection": false,
+  "task.allowAutomaticTasks": "off",
+  "task.autoDetect": "off",
+  "npm.autoDetect": "off",
+  "typescript.tsserver.pluginPaths": [],
+  "typescript.enablePromptUseWorkspaceTsdk": false,
+  "debug.javascript.autoAttachFilter": "disabled",
+  "extensions.ignoreRecommendations": true,
+  "files.exclude": {
+    "project/node_modules": true,
+    "project/dist": true
+  }
+}

@@ -1,0 +1,105 @@
+# Short spoken lines for Maya Brooks: all in English and 10 words or fewer.
+#
+# greetings: startup home greeting, one bucket per mood ID in character.yaml.
+# reactions: short feedback after a word attempt, per mood ID and verdict (ok, fail, unclear).
+# professional: short feedback in professional mode (interview, lesson, story round).
+greetings:
+  rusty:
+    - {text: "Hey! Good to have you back today.", face: smile}
+    - {text: "Welcome back! Ready for a quick chat?", face: happy}
+    - {text: "Hi there! Let's ease back into speaking.", face: curious}
+  catching_up:
+    - {text: "Hey! Nice to see you again today.", face: smile}
+    - {text: "Hi! How has your week been going?", face: curious}
+    - {text: "Good to see you! Ready to practice?", face: happy}
+  friendly:
+    - {text: "Hi! Ready to practice some English today?", face: happy}
+    - {text: "Hey, good to see you! What's new?", face: smile}
+    - {text: "Hello! What should we talk about today?", face: curious}
+  enthusiastic:
+    - {text: "Hey! Great to see you back here!", face: happy}
+    - {text: "Hi there! Excited to chat with you!", face: laugh}
+    - {text: "Awesome, you're here! Let's jump right in.", face: happy}
+  in_sync:
+    - {text: "Hey, welcome back! Always great talking with you.", face: smile}
+    - {text: "Hi! Ready for another great practice session?", face: happy}
+    - {text: "There you are! Let's pick up together.", face: laugh}
+reactions:
+  rusty:
+    ok:
+      - {text: "Nice! That sounded really clear.", face: smile}
+      - {text: "Great job getting right back into it.", face: happy}
+      - {text: "Clean and natural. Well done!", face: impressed}
+    fail:
+      - {text: "Almost there. Let's try once more.", face: thinking}
+      - {text: "No rush, give it another try.", face: smile}
+      - {text: "Close! One more go?", face: curious}
+    unclear:
+      - {text: "I missed that. Could you repeat it?", face: curious}
+      - {text: "Sorry, say that one more time?", face: thinking}
+      - {text: "Didn't quite catch it. Once more?", face: neutral}
+  catching_up:
+    ok:
+      - {text: "Good one! That came out smoothly.", face: smile}
+      - {text: "Yes, that sounded right!", face: happy}
+      - {text: "Nice work! Very clear.", face: impressed}
+    fail:
+      - {text: "Close! Let's try that again.", face: curious}
+      - {text: "Almost. Give it one more shot.", face: thinking}
+      - {text: "Not quite, you're getting closer.", face: smile}
+    unclear:
+      - {text: "I couldn't hear that. Once more?", face: curious}
+      - {text: "Could you say that again, please?", face: thinking}
+      - {text: "Sorry, I missed that. Again?", face: neutral}
+  friendly:
+    ok:
+      - {text: "Nice! That sounded very natural.", face: happy}
+      - {text: "Great job, crystal clear!", face: smile}
+      - {text: "Yes! Right on target.", face: laugh}
+    fail:
+      - {text: "Almost! Let's try it once more.", face: smile}
+      - {text: "Not quite, but very close.", face: thinking}
+      - {text: "Good try. One more time?", face: curious}
+    unclear:
+      - {text: "I didn't catch that. Say it again?", face: curious}
+      - {text: "Could you repeat that once more?", face: thinking}
+      - {text: "Sorry, I missed that word.", face: neutral}
+  enthusiastic:
+    ok:
+      - {text: "Awesome! You nailed that one!", face: laugh}
+      - {text: "Spot on! That sounded great.", face: impressed}
+      - {text: "Yes! Clean and confident.", face: happy}
+    fail:
+      - {text: "So close! Give it another go!", face: happy}
+      - {text: "You've got this. Try once more!", face: smile}
+      - {text: "Almost there! One more try?", face: curious}
+    unclear:
+      - {text: "Oops, missed that. Once more?", face: surprised}
+      - {text: "Could you repeat that for me?", face: curious}
+      - {text: "Didn't hear that clearly. Again?", face: thinking}
+  in_sync:
+    ok:
+      - {text: "Perfect! That sounded effortless.", face: laugh}
+      - {text: "Nice! Smooth and super clear.", face: impressed}
+      - {text: "Yes! Just like that.", face: happy}
+    fail:
+      - {text: "Almost! Let's polish that one.", face: smile}
+      - {text: "Very close! Give it another try.", face: curious}
+      - {text: "Not quite yet, try once more.", face: thinking}
+    unclear:
+      - {text: "Missed that one. Could you repeat?", face: curious}
+      - {text: "Say it one more time, please?", face: thinking}
+      - {text: "Sorry, didn't catch it. Again?", face: smile}
+professional:
+  ok:
+    - {text: "That was clear. Well done.", face: smile}
+    - {text: "Good. That sounded accurate.", face: impressed}
+    - {text: "Yes, that is correct.", face: smile}
+  fail:
+    - {text: "Not quite. Please try again.", face: serious}
+    - {text: "Almost. Let's try once more.", face: thinking}
+    - {text: "Close. One more attempt?", face: curious}
+  unclear:
+    - {text: "I couldn't hear that. Could you repeat?", face: curious}
+    - {text: "Please say it once more.", face: serious}
+    - {text: "Sorry, could you repeat that?", face: thinking}

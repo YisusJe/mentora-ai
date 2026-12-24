@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.superpowers/
+.claude/worktrees/
+.tools/
+.worktrees/
+.env
+.env.*
+!.env.example

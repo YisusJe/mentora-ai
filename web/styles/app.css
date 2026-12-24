@@ -1,0 +1,123 @@
+/* Source of web/styles.css. Edit this file, never web/styles.css, and then run `python scripts/tailwind.py build`
+   (Tailwind 4.3.5, standalone binary). */
+
+/* Cascade layers, weakest first: Tailwind's reset and the page's base (base), the rules of the components
+   (components), then the utilities. */
+@layer theme, base, components, utilities;
+
+/* Tailwind without automatic source detection: it scans only the page and the own scripts, never vendor/. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../**/*.js";
+@source not "../vendor";
+
+/* Colour tokens: the light theme, then the dark one. */
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #6b7280;
+  --accent: #2563eb; --ok: #15803d; --bad: #b91c1c; --border: #e5e7eb;
+  --selected: #e8f0fe;
+  --on-bad: #ffffff; /* text on --bad (recording) */
+  --on-accent: #ffffff; /* text on --accent (the primary button) */
+  --accent-strong: #1d4ed8; --ok-strong: #166534; /* text on the soft tones */
+  /* the soft tones: each colour at 14 % over transparent; they follow the theme because they read its colour */
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --ok-soft: color-mix(in srgb, var(--ok) 14%, transparent);
+  --bad-soft: color-mix(in srgb, var(--bad) 14%, transparent);
+  --companion-top: #fdf0e8; --companion-bottom: #f5e4ee; /* background of the companion's column */
+  --scrim: rgb(0 0 0 / .4); --shadow: rgb(0 0 0 / .2); /* the page dimmed behind the bottom sheet, and its shadow */
+  /* the companion's affection bar, by tone: from cool to crimson */
+  --aff-cool: #3b82f6; --aff-slate: #94a3b8; --aff-amber: #f59e0b; --aff-coral: #ec4899; --aff-rose: #e11d48;
+  --aff-magenta: #c026d3; --aff-crimson: #9f1239;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1218; --card: #181c24; --text: #e6e8ee; --muted: #9aa3b2;
+    --accent: #60a5fa; --ok: #4ade80; --bad: #f87171; --border: #2a303c;
+    --selected: #1f2a44;
+    --on-bad: #0f1218; /* the dark theme's red is light: dark text (6.8:1) */
+    --on-accent: #0f1218; /* the dark theme's blue is light: dark text (7.4:1; white would be 2.5:1) */
+    --accent-strong: #60a5fa; --ok-strong: #4ade80;
+    --companion-top: #1c2130; --companion-bottom: #2a2234;
+    --scrim: rgb(0 0 0 / .45); --shadow: rgb(0 0 0 / .55);
+    --aff-cool: #60a5fa; --aff-slate: #a3aec2; --aff-amber: #fbbf24; --aff-coral: #f472b6; --aff-rose: #fb7185;
+    --aff-magenta: #e879f9; --aff-crimson: #ff5c8a;
+  }
+}
+
+/* The tokens as Tailwind colours (bg-card, text-muted, bg-accent-soft…). `inline` writes var(--token) into each
+   utility, so the dark theme switches them too. The border colour is called `line` (border-line). Tailwind's own
+   palette is dropped first: text-blue-600 would not follow the dark theme, so only these colours exist (the keywords
+   transparent, current and inherit still work). The sheet's shadow is a box shadow (shadow-sheet), cast upward. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-strong: var(--ok-strong);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-on-bad: var(--on-bad);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--border);
+  --color-selected: var(--selected);
+  --color-scrim: var(--scrim);
+  --shadow-sheet: 0 -12px 30px var(--shadow);
+}
+
+/* Breakpoints: md from 860 px (medium) and lg from 1100 px (wide); below md is narrow. Tailwind's other defaults
+   are dropped: they are in rem, and breakpoints in mixed units come out in the wrong order. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1100px;
+}
+
+/* The page itself, after Tailwind's reset: its font, its background and its text colour, in both themes. */
+@layer base {
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+}
+
+/* The rules of the components (web/components/, the page's frame and the header's menu) that utilities cannot
+   express, or not clearly. This block stays after the base one: the minified output drops the `@layer` order
+   statement, so each layer ranks by where it first appears. */
+@layer components {
+  /* Hidden, whatever display the element's utilities give it (a panel that is `flex` when shown): the code shows and
+     hides elements by toggling this class. Important, so it beats every utility. */
+  .hidden { display: none !important; }
+
+  /* The status line of a block (ui.js, showStatus, writes the kind as its class): a failure in red, a hint muted and a
+     little smaller, a success in green. "hint error" (a failed load) reads as a hint: .hint comes after .error. */
+  .error { color: var(--bad); }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .ok { color: var(--ok); }
+
+  /* The companion's colours behind her picture (shell.js), which are not theme tokens. */
+  #companion-canvas { background: linear-gradient(180deg, var(--companion-top), var(--companion-bottom)); }
+
+  /* The affection bar (components/level-bar.js): the fill takes its tone's colour (data-tone, from the companion status API) and is
+     animated when it changes. */
+  .affection-fill { background: var(--aff-amber); transition: width .6s ease, background-color .6s ease; }
+  .affection[data-tone="cool"] .affection-fill { background: var(--aff-cool); }
+  .affection[data-tone="slate"] .affection-fill { background: var(--aff-slate); }
+  .affection[data-tone="coral"] .affection-fill { background: var(--aff-coral); }
+  .affection[data-tone="rose"] .affection-fill { background: var(--aff-rose); }
+  .affection[data-tone="magenta"] .affection-fill { background: var(--aff-magenta); }
+  .affection[data-tone="crimson"] .affection-fill { background: var(--aff-crimson); }
+
+  /* Recording: the session's microphone (components/mic-button.js) and the practice sentence's record button
+     (session/recorder.js, recordOnce) turn red, with a text colour readable on it in both themes. */
+  .is-recording { background: var(--bad); border-color: var(--bad); color: var(--on-bad); }
+
+  /* The header's menu (shell.js): the edges of its row behind which items hide fade out (data-fade, set by nav.js). */
+  #main-nav[data-fade="start"] { mask-image: linear-gradient(to right, transparent, black 1.5rem); }
+  #main-nav[data-fade="end"] { mask-image: linear-gradient(to left, transparent, black 1.5rem); }
+  #main-nav[data-fade="both"] {
+    mask-image: linear-gradient(to right, transparent, black 1.5rem, black calc(100% - 1.5rem), transparent);
+  }
+}

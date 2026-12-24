@@ -1,0 +1,152 @@
+# Editable catalog of pronunciation issues: read at the start of each session.
+# Each category: id (unique, in English; stats are tracked by id), name and explanation (plain string or {en, es}),
+# example (English words), and rules. A rule compares the expected phoneme (espeak-ng) with the produced one (wav2vec2):
+#   {expected: ɪ, produced: [iː, aɪ]}       substitution; produced: [] = omitted; expected: consonant/vowel = any
+#   where: final (after the last vowel) | initial (before the first); isolated_vowel: true = does not trigger in vowel sequences
+# only_in_corrections: true = the category only counts when comparing against the word the student said they meant.
+# kind: omitted_syllable | ed_ending | epenthesis are structural rules that live in code.
+categories:
+  - id: v_b
+    name:
+      en: "/v/ vs /b/"
+      es: "/v/ frente a /b/"
+    explanation:
+      en: "English /v/ places the upper teeth on the lower lip while letting air flow; /b/ closes both lips."
+      es: "La v inglesa se hace con los dientes de arriba sobre el labio de abajo, dejando salir aire; la b cierra los labios."
+    example: "very, develop, invoice"
+    rules:
+      - {expected: v, produced: [b, β]}
+      - {expected: b, produced: [v]}
+  - id: p_b
+    name:
+      en: "/p/ vs /b/"
+      es: "/p/ frente a /b/"
+    explanation:
+      en: "Initial English /p/ releases a burst of air; without that puff it sounds like /b/ (plan → blame, PHP → BHP)."
+      es: "La p inglesa inicial suelta una bocanada de aire; sin ella suena como b (plan → blame, PHP → BHP)."
+    example: "plan, PHP, payment"
+    rules:
+      - {expected: p, produced: [b]}
+  - id: short_i
+    name:
+      en: "short i /ɪ/"
+      es: "i corta /ɪ/"
+    explanation:
+      en: "As in sit: short and relaxed, between a tense /iː/ and /ɛ/. Stretched out it sounds like sheep; read as /aɪ/ it sounds like science."
+      es: "Como en sit: corta y relajada, entre la i y la e del español. Alargada suena sheep; leída como «ai» suena science."
+    example: "sit, strict, sync, ship"
+    rules:
+      - {expected: ɪ, produced: [iː, aɪ], isolated_vowel: true}
+      - {expected: iː, produced: [ɪ], isolated_vowel: true}
+  - id: th
+    name:
+      en: "/θ/ and /ð/"
+      es: "/θ/ y /ð/"
+    explanation:
+      en: "The tongue tip touches the upper teeth: think uses breath (/θ/) and this uses voice (/ð/). Without the tongue forward they sound like tink or dis."
+      es: "La lengua toca los dientes de arriba: think con aire (θ) y this con voz (ð). Sin lengua suenan tink o dis."
+    example: "think, this, that, with"
+    rules:
+      - {expected: θ, produced: [t, s, f]}
+      - {expected: ð, produced: [d, z, t]}
+  - id: z
+    name:
+      en: "voiced /z/"
+      es: "/z/ sonora"
+    explanation:
+      en: "An /s/ with vocal-cord vibration, like a buzz: zero, reads, users. Without voicing it sounds like /s/."
+      es: "Una s con vibración de las cuerdas vocales, como un zumbido: zero, reads, users. Sin voz suena s."
+    example: "zero, reads, users, please"
+    rules:
+      - {expected: z, produced: [s]}
+  - id: schwa
+    name:
+      en: "schwa /ə/"
+      es: "schwa /ə/"
+    explanation:
+      en: "The short, relaxed vowel in unstressed syllables (about, connect, personal). Pronouncing it as a full a, e, or o makes it sound overly stressed."
+      es: "La vocal relajada y corta de las sílabas sin acento (about, connect, personal). Decirla como a, e u o la hace sonar demasiado clara."
+    example: "about, connect, personal"
+    rules:
+      - {expected: ə, produced: [a, æ, e, ɛ, o, oʊ, ɔː, ɑː], isolated_vowel: true}
+  - id: final_consonant
+    name:
+      en: "final consonant"
+      es: "consonante final"
+    explanation:
+      en: "Final consonants are pronounced in English (reads, gave, strict); dropping them changes the word or loses plurals and past tenses."
+      es: "En inglés las consonantes finales se pronuncian (reads, gave, strict); al comerlas la palabra cambia o se pierde el plural o el pasado."
+    example: "reads, gave, strict, backend"
+    rules:
+      - {expected: consonant, produced: [], where: final}
+  - id: ed_ending
+    name:
+      en: "-ed ending"
+      es: "terminación -ed"
+    explanation:
+      en: "After most consonants, -ed is just a /d/ or /t/ (called = /kɔːld/) with no extra vowel; the extra syllable only follows /t/ or /d/ (wanted, needed)."
+      es: "Tras la mayoría de consonantes la -ed es solo una d o una t (called = /kɔːld/), sin vocal; la vocal solo va tras t o d (wanted, needed)."
+    example: "called, worked, implemented"
+    kind: ed_ending
+  - id: epenthesis
+    name:
+      en: "vowel before s + consonant"
+      es: "e antes de s + consonante"
+    explanation:
+      en: "Words starting with s + consonant have no leading vowel sound: say 'Spain', 'strict', 'school', not 'e-Spain'."
+      es: "Las palabras que empiezan por s + consonante no llevan una e delante: Spain, strict, school, no espain."
+    example: "Spain, strict, school, Stripe"
+    kind: epenthesis
+  - id: h
+    name:
+      en: "aspirated /h/"
+      es: "/h/ aspirada"
+    explanation:
+      en: "English /h/ is a gentle breath of air, neither harsh nor silent: have, home (silent in hour)."
+      es: "La h inglesa es un soplo suave de aire, no la j española ni muda: have, hour (muda), home."
+    example: "have, had, home"
+    rules:
+      - {expected: h, produced: [x, χ, ç]}
+      - {expected: h, produced: []}
+  - id: sh_ch
+    name:
+      en: "/ʃ/ vs /tʃ/"
+      es: "/ʃ/ frente a /tʃ/"
+    explanation:
+      en: "sh is a continuous breath (ship, structure), while ch starts with a brief stop (chip, check). Swapping them changes the word."
+      es: "sh es un soplo continuo (ship, structure) y ch empieza con un golpe (chip, check). Cambiarlos cambia la palabra."
+    example: "ship, chip, structure"
+    rules:
+      - {expected: ʃ, produced: [tʃ, s]}
+      - {expected: tʃ, produced: [ʃ]}
+  - id: j_dz
+    name:
+      en: "/j/ vs /dʒ/"
+      es: "/j/ frente a /dʒ/"
+    explanation:
+      en: "English y (yes, you) is a smooth glide; adding a stop turns it into the j of judge (yes → jes)."
+      es: "La y inglesa (yes, you) es suave como la i; con un golpe suena como la j de judge (yes → jes)."
+    example: "yes, you, year"
+    rules:
+      - {expected: j, produced: [dʒ, ʒ]}
+      - {expected: dʒ, produced: [j]}
+  - id: omitted_syllable
+    name:
+      en: "omitted syllable"
+      es: "sílaba omitida"
+    explanation:
+      en: "A full syllable is missing (bearer → bare, implemented → implemen). Pronounce every syllable, even when unstressed ones are shorter."
+      es: "Falta una sílaba entera (bearer → bare, implemented → implemen). Pronuncia todas, aunque las no acentuadas sean más cortas."
+    example: "bearer, implemented, marketplace"
+    kind: omitted_syllable
+  - id: initial_consonant
+    name:
+      en: "initial consonant"
+      es: "consonante inicial"
+    explanation:
+      en: "The consonant at the start of a word must be pronounced: bread, not red; plan, not lan. Without it, the word turns into another."
+      es: "La consonante del principio de la palabra se pronuncia: bread, no red; plan, no lan. Sin ella, la palabra se convierte en otra."
+    example: "bread, plan, true"
+    only_in_corrections: true
+    rules:
+      - {expected: consonant, produced: [], where: initial}

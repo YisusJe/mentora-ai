@@ -1,0 +1,27 @@
+# Editable catalog for Maya Brooks's avatar: read on each new session.
+#
+# faces: expressions Maya can show. Each mixes weights from 0 to 1:
+#   - expressions: VRM expressions mapped by three-vrm (neutral, happy, relaxed, angry, sad, Surprised).
+#   - morphs: model blendshape suffixes present on Sendagaya_Shino.vrm (Face.baked).
+#   - eyes_closed: true when the face closes the eyes (pauses automatic blinking).
+#   - while_speaking: another face shown while speaking and waiting for audio.
+# modes: faces available in free conversation vs. professional modes (both include neutral).
+# moves: gesture clips (empty until clips are added).
+# idles: optional idle clips (empty; procedural idle motion runs automatically).
+faces:
+  neutral: {}
+  happy: {expressions: {relaxed: 0.35}, morphs: {Fcl_MTH_Fun: 0.45, Fcl_BRW_Joy: 0.35}}
+  smile: {morphs: {Fcl_MTH_Fun: 0.45, Fcl_BRW_Joy: 0.25}}
+  curious: {morphs: {Fcl_BRW_Surprised: 0.45, Fcl_EYE_Surprised: 0.2}}
+  thinking: {morphs: {Fcl_BRW_Sorrow: 0.35, Fcl_MTH_Down: 0.2}}
+  surprised: {expressions: {Surprised: 0.9}}
+  impressed: {morphs: {Fcl_BRW_Surprised: 0.55, Fcl_MTH_Fun: 0.3, Fcl_EYE_Surprised: 0.25}}
+  serious: {expressions: {neutral: 1.0}, morphs: {Fcl_BRW_Angry: 0.2}}
+  laugh: {expressions: {happy: 0.9}, eyes_closed: true, while_speaking: happy}
+  annoyed: {expressions: {angry: 0.45}}
+  sad: {expressions: {sad: 0.7}}
+modes:
+  conversation: [neutral, happy, smile, curious, thinking, surprised, impressed, laugh, annoyed, sad]
+  professional: [neutral, smile, curious, serious, thinking, impressed]
+moves: {}
+idles: []

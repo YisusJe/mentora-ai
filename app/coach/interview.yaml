@@ -1,0 +1,35 @@
+# Editable catalog for the mock interview: read on every new session (no restart needed).
+# personas: interviewers (name = optional override for how they introduce themselves; defaults to the active character's name; label = plain string or {en, es}; description = how the candidate would describe them, in English).
+# types: interview types (label = what the user sees, plain string or {en, es}; description = instruction for the interviewer, in English).
+personas:
+  recruiter:
+    label: {en: "Recruiter", es: "Recruiter"}
+    description: "a friendly technical recruiter screening for communication, motivation and culture fit"
+  hiring_manager:
+    label: {en: "Hiring manager", es: "Hiring manager"}
+    description: "the engineering manager you would report to; cares about ownership, impact, teamwork and how you handle problems"
+  senior_engineer:
+    label: {en: "Senior engineer", es: "Senior engineer"}
+    description: "a senior software engineer on the team; digs into technical decisions, trade-offs and how you debug"
+types:
+  tell_me_about_yourself:
+    label: {en: "Tell me about yourself", es: "Tell me about yourself"}
+    description: "opening questions about who the candidate is: 'Tell me about yourself', 'Walk me through your background', 'Why are you looking for a new role?'"
+  behavioral:
+    label: {en: "Behavioral (STAR)", es: "Behavioral (STAR)"}
+    description: "behavioral questions that start with 'Tell me about a time...' (conflict, failure, tight deadline, learning something fast, leadership)"
+    uses_stories: true
+  project_deep_dive:
+    label: {en: "Project deep dive", es: "Explicar un proyecto"}
+    description: "a deep dive into one of the candidate's projects: context, their role, key technical decisions, trade-offs, results and what they would do differently"
+    uses_stories: true
+  technical_concepts:
+    label: {en: "Technical concepts", es: "Preguntas técnicas conceptuales"}
+    description: "conceptual technical questions for the target role answered aloud without code (explain a concept, compare two approaches, trade-offs)"
+  closing:
+    label: {en: "Closing", es: "Cierre"}
+    description: "end-of-interview questions: 'Why do you want this job?', 'Where do you see yourself in a few years?', 'Do you have any questions for us?'"
+  mixed:
+    label: {en: "Full (mixed)", es: "Completa (mixta)"}
+    description: "a realistic full interview: 'Tell me about yourself', then a project question, behavioral questions, a technical concept question, and finish with 'Do you have any questions for us?'"
+    uses_stories: true
