@@ -78,6 +78,25 @@ If you are using a system Python environment with dependencies installed, `pytho
 
 Demo state is stored in `data/demo/` (or pass `--data-dir <path>` and `--port <port>`).
 
+## System Requirements
+
+Hardware needs depend on whether you run Demo Mode, CPU-only local voice, GPU-accelerated voice, Docker programming classes, or a local LLM.
+
+| Component | Demo Mode (`scripts/demo_server.py`) | Minimum (CPU Voice + Cloud/CLI AI) | Recommended (GPU Voice + Docker Classes) |
+|---|---|---|---|
+| **CPU** | 2+ cores (x86_64 or ARM64) | 4+ cores (modern x86_64 or ARM64) | 6+ cores (faster Docker builds and parallel analysis) |
+| **RAM** | 4 GB | 8 GB (16 GB when using Docker Desktop) | 16 GB (32 GB if also running a local LLM) |
+| **GPU / VRAM** | Integrated graphics (WebGL2 for the 3D avatar; degrades cleanly without WebGL) | Integrated graphics (WebGL2 for the 3D avatar; voice models fall back to CPU automatically) | NVIDIA CUDA GPU with **6 GB+ VRAM** (**8 GB+** recommended) for default local voice |
+| **Disk Space** | ~1 GB (Python venv) | ~6 GB free (CPU PyTorch + local audio model cache) | ~10 GB free (CUDA PyTorch + models); **20 GB+** with Docker Desktop class images |
+| **Audio** | Speakers or headphones | Microphone + speakers or headphones | Microphone + headphones (avoids echo during voice turns) |
+
+**Workload Notes:**
+- **Default Local Audio Stack (`~4-4.5 GB VRAM` active):** On CUDA, Mentora AI loads `faster-whisper` (`large-v3-turbo`, `float16`), `facebook/wav2vec2-lv-60-espeak-cv-ft` (`float16`, 15 s chunks, ~812 MiB peak), and `kokoro==0.9.4` locally. With OS and browser WebGL2 overhead, **6 GB VRAM** is the practical floor for defaults and **8 GB+ VRAM** is comfortable.
+- **Lower-Spec / CPU-Only Tuning:** On machines without an NVIDIA GPU (or with 4 GB VRAM), set `COACH_WHISPER_DEVICE=cpu`, `COACH_PHONEME_DEVICE=cpu`, and optionally a lighter Whisper model such as `COACH_WHISPER_MODEL=small` or `base` in `.env` to reduce memory use and CPU transcription latency.
+- **3D Companion Avatar:** Rendered in the browser with Three.js (`WebGLRenderer`, capped at 1.5x pixel ratio and paused automatically when the tab is hidden). No dedicated GPU is required for the avatar; if WebGL is unavailable, the avatar hides and all other features still work.
+- **Hands-On Programming Classes (Docker):** Each class container is capped at `2 GB` RAM (`--memory 2g`), plus optional service containers (PostgreSQL, Redis, local AWS emulator) and Docker Desktop / WSL2 overhead — **16 GB system RAM** is recommended for programming classes.
+- **AI Brain Provider:** Cloud APIs and CLIs (`agy`, `claude`, OpenAI, OpenRouter) add minimal local CPU/GPU load. Running a local 7B-8B model via Ollama or LM Studio simultaneously with GPU voice typically requires **12-16 GB VRAM** total (or offloading voice or LLM layers to CPU with **16-32 GB RAM**).
+
 ## Full Local Setup
 
 ### Prerequisites
